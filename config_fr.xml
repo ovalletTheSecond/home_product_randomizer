@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>home_product_randomizer</name>
+    <displayName><![CDATA[HampterShop Random Product Widget]]></displayName>
+    <version><![CDATA[1.0.0]]></version>
+    <description><![CDATA[Affiche un produit al&eacute;atoire sur la homepage avec un bouton pour en trouver un autre.]]></description>
+    <author><![CDATA[HampterShop]]></author>
+    <tab><![CDATA[front_office_features]]></tab>
+    <is_configurable>0</is_configurable>
+    <need_instance>0</need_instance>
+</module>
