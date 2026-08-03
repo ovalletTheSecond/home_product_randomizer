@@ -5,19 +5,25 @@
  *}
 
 <div id="random-product-widget"
-     class="random-product-widget flex flex-col md:flex-row gap-gutter items-stretch bg-surface border-[4px] border-on-background shadow-[8px_8px_0px_0px] shadow-on-background vis-corners">
+     class="random-product-widget flex flex-col md:flex-row gap-gutter items-stretch"
+     style="margin-left: 25px;"
+     >
 
   {* ── Product image ── *}
-  <div class="random-product__image flex-shrink-0 w-full md:w-[280px] overflow-hidden border-r-0 md:border-r-[4px] border-on-background">
+  <div class="random-product__image flex-shrink-0 w-full md:w-[280px] overflow-hidden ">
     {if $hrp_product.image_url}
-      <img
-        src="{$hrp_product.image_url|escape:'html'}"
-        alt="{$hrp_product.name|escape:'html'}"
-        class="w-full h-full object-cover"
-        style="max-height:340px;"
-      >
+      <a href="{$hrp_product.url|escape:'html'}" class="random-product__image-link block w-full h-full">
+        <img
+          src="{$hrp_product.image_url|escape:'html'}"
+          alt="{$hrp_product.name|escape:'html'}"
+          class="w-full h-full object-cover"
+          style="max-height:340px;"
+        >
+      </a>
     {else}
-      <div class="w-full h-[220px] bg-surface-high flex items-center justify-center text-4xl">🐹</div>
+      <a href="{$hrp_product.url|escape:'html'}" class="random-product__image-link block w-full h-full">
+        <div class="w-full h-[220px] bg-surface-high flex items-center justify-center text-4xl">🐹</div>
+      </a>
     {/if}
   </div>
 
@@ -25,11 +31,11 @@
   <div class="random-product__info flex flex-col justify-between gap-md p-lg flex-1">
 
     <div>
-      <p class="font-label-bold text-xs uppercase tracking-widest text-secondary mb-xs indie-flower-regular">
+      {* <p class="font-label-bold text-xs uppercase tracking-widest text-secondary mb-xs indie-flower-regular">
         Produit mystère du moment
-      </p>
-      <h2 class="font-display-meme text-headline-md uppercase text-primary leading-none mb-md">
-        {$hrp_product.name|escape:'html'}
+      </p> *}
+      <h2 class="font-display-meme text-headline-md uppercase text-primary leading-none">
+        <a href="{$hrp_product.url|escape:'html'}" class="random-product__title-link">{$hrp_product.name|escape:'html'}</a>
       </h2>
 
       {if $hrp_product.description_short}
@@ -60,6 +66,39 @@
 
   </div>
 </div>
+
+
+<style>
+  .random-product__image {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 280px;
+  }
+
+  .random-product__image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .random-product__image-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+  }
+
+  .random-product__title-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .random-product__title-link:hover {
+    text-decoration: underline;
+  }
+</style>
 
 <script>
 window.hampterLoadRandomProduct = function (btn) {
