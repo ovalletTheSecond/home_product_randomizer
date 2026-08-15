@@ -110,6 +110,12 @@
     align-items: stretch;
     padding: 1rem;
     box-sizing: border-box;
+    opacity: 1;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+  }
+
+  .random-product-slide.new-slide {
+    opacity: 0;
   }
 
   .random-product__image {
@@ -537,71 +543,34 @@
     tmp.innerHTML = newSlideHtml;
     var newSlide = tmp.firstElementChild;
 
+    newSlide.classList.add('new-slide');
     if (direction === 'left') {
       newSlide.style.transform = 'translateX(' + viewportWidth + 'px)';
       TRACK.appendChild(newSlide);
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          TRACK.style.transform = 'translateX(-' + viewportWidth + 'px)';
-        });
+        TRACK.style.transform = 'translateX(-' + viewportWidth + 'px)';
+        newSlide.style.opacity = '1';
       });
     } else {
       newSlide.style.transform = 'translateX(-' + viewportWidth + 'px)';
-      TRACK.insertAfter(newSlide, currentSlide);
+      TRACK.insertBefore(newSlide, currentSlide);
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          TRACK.style.transform = 'translateX(' + viewportWidth + 'px)';
-        });
+        TRACK.style.transform = 'translateX(' + viewportWidth + 'px)';
+        newSlide.style.opacity = '1';
       });
     }
 
     setTimeout(function () {
-      TRACK.innerHTML = '';
+      TRACK.style.transition = 'none';
+      TRACK.style.transform = 'translateX(0px)';
+      currentSlide.remove();
       newSlide.style.transform = '';
-      TRACK.appendChild(newSlide);
-      setTrackTransform(0, true);
+      void TRACK.offsetWidth;
+      TRACK.style.transition = '';
       isAnimating = false;
       updateButtons();
       preload();
     }, 350);
-  }
-
-  function updateButtons() {
-    var atStart = index <= 0;
-    if (atStart) {
-      LEFT.classList.add('is-disabled');
-      LEFT.style.visibility = 'hidden';
-      LEFT.style.pointerEvents = 'none';
-    } else {
-      LEFT.classList.remove('is-disabled');
-      LEFT.style.visibility = '';
-      LEFT.style.pointerEvents = '';
-    }
-    RIGHT.classList.remove('is-disabled');
-  }
-
-  function preload() {
-    if (index > 0) {
-      var prevId = history[index - 1];
-      if (!cache[prevId]) {
-        fetch(AJAX_URL + '?action=byId&id=' + prevId, { credentials: 'same-origin' })
-          .then(function (r) { return r.text(); })
-          .then(function (html) {
-            var parsed = parseCardHtml(html);
-            if (parsed) cache[parsed.id] = parsed.html;
-          });
-      }
-    }
-
-    if (index === history.length - 1 && !cache._next) {
-      var excludeIds = history.slice();
-      fetch(AJAX_URL + '?action=random&exclude=' + excludeIds.join(','), { credentials: 'same-origin' })
-        .then(function (r) { return r.text(); })
-        .then(function (html) {
-          var parsed = parseCardHtml(html);
-          if (parsed) cache._next = { id: parsed.id, html: parsed.html };
-        });
-    }
   }
 
   if (document.readyState === 'loading') {
