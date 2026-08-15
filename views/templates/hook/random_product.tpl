@@ -547,7 +547,7 @@
       });
     } else {
       newSlide.style.transform = 'translateX(-' + viewportWidth + 'px)';
-      TRACK.insertBefore(newSlide, currentSlide);
+      TRACK.insertAfter(newSlide, currentSlide);
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           TRACK.style.transform = 'translateX(' + viewportWidth + 'px)';
