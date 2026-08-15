@@ -16,11 +16,22 @@ class Home_Product_RandomizerAjaxModuleFrontController extends ModuleFrontContro
 
     public function initContent()
     {
-        // CSRF / origin is not relevant for a read-only public endpoint,
-        // but restrict to GET/POST from same host as a basic safeguard.
         header('Content-Type: text/html; charset=utf-8');
 
-        $product = $this->module->getRandomProduct();
+        $action = Tools::getValue('action', 'random');
+        $product = null;
+
+        if ($action === 'byId') {
+            $id = (int) Tools::getValue('id');
+            $product = $this->module->getProductById($id);
+        } else {
+            $exclude = Tools::getValue('exclude', '');
+            $excludeIds = [];
+            if (is_string($exclude) && $exclude !== '') {
+                $excludeIds = array_filter(array_map('intval', explode(',', $exclude)));
+            }
+            $product = $this->module->getRandomProduct($excludeIds);
+        }
 
         if (!$product) {
             echo '<p class="text-error font-label-bold">Aucun produit disponible.</p>';
